@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Headspace Meter — How are your habits shaping your mind?</title>
+<meta name="description" content="Estimate a student's mental health score from screen time, sleep, activity and stress." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-top">
+      <span class="eyebrow">Screens · Sleep · Stress</span>
+      <span class="api-pill"><span class="dot" id="apiDot"></span><span id="apiStatus">Checking API…</span></span>
+    </div>
+    <h1 class="title">Mental health <em>Metrics</em></h1>
+    <p class="subtitle">Tell us about a typical day. We'll estimate how your scrolling, sleeping and stress habits may be shaping your mental wellbeing.</p>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ============ FORM ============ -->
+  <section class="panel form-panel" aria-label="Student details">
+    <form id="predictForm" novalidate>
+      <div id="formError" class="alert" role="alert" hidden></div>
+
+      <fieldset class="group">
+        <legend><span class="idx">01</span> About you</legend>
+        <div class="grid grid-3">
+          <div class="field" data-field="Age">
+            <label for="Age">Age</label>
+            <input type="number" id="Age" name="Age" min="10" max="100" step="1" placeholder="e.g. 21" required />
+            <span class="hint">Between 10 and 100</span>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" data-field="Gender">
+            <label id="lblGender">Gender</label>
+            <div class="seg" role="radiogroup" aria-labelledby="lblGender">
+              <input type="radio" id="g-male" name="Gender" value="Male" /><label for="g-male">Male</label>
+              <input type="radio" id="g-female" name="Gender" value="Female" /><label for="g-female">Female</label>
+            </div>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" data-field="Country">
+            <label for="Country">Country</label>
+            <input type="text" id="Country" name="Country" list="countryList" placeholder="e.g. India" autocomplete="off" required />
+            <datalist id="countryList"></datalist>
+            <span class="hint">Pick a suggestion for best results</span>
+            <span class="error-msg"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="idx">02</span> Study &amp; screen life</legend>
+        <div class="grid grid-2">
+          <div class="field" data-field="Academic_Level">
+            <label for="Academic_Level">Academic level</label>
+            <select id="Academic_Level" name="Academic_Level" required>
+              <option value="" disabled selected hidden>Select</option>
+              <option>High School</option><option>Undergraduate</option><option>Graduate</option>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" data-field="Most_Used_Platform">
+            <label for="Most_Used_Platform">Most-used platform</label>
+            <select id="Most_Used_Platform" name="Most_Used_Platform" required>
+              <option value="" disabled selected hidden>Select</option>
+              <option>Facebook</option><option>Instagram</option><option>TikTok</option>
+              <option>YouTube</option><option>Snapchat</option><option>Twitter</option>
+              <option>LinkedIn</option><option>WhatsApp</option><option>WeChat</option>
+              <option>LINE</option><option>KakaoTalk</option><option>VKontakte</option>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" data-field="Purpose_Of_Use">
+            <label for="Purpose_Of_Use">Main purpose</label>
+            <select id="Purpose_Of_Use" name="Purpose_Of_Use" required>
+              <option value="" disabled selected hidden>Select</option>
+              <option>Entertainment</option><option>Education</option><option>Networking</option><option>News</option><option>Something else</option>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" data-field="Avg_Daily_Usage_Hours">
+            <label for="Avg_Daily_Usage_Hours">Daily screen time</label>
+            <div class="unit"><input type="number" id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.1" placeholder="0.0" required /><span>hrs</span></div>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" data-field="Daily_Unlocks">
+            <label for="Daily_Unlocks">Phone unlocks per day</label>
+            <div class="unit"><input type="number" id="Daily_Unlocks" name="Daily_Unlocks" min="0" step="1" placeholder="e.g. 60" required /><span>times</span></div>
+            <span class="error-msg"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend><span class="idx">03</span> Body &amp; mind</legend>
+        <div class="grid grid-3">
+          <div class="field" data-field="Study_Hours">
+            <label for="Study_Hours">Study time</label>
+            <div class="unit"><input type="number" id="Study_Hours" name="Study_Hours" min="0" max="24" step="0.1" placeholder="0.0" required /><span>hrs/day</span></div>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" data-field="Physical_Activity_Hours">
+            <label for="Physical_Activity_Hours">Physical activity</label>
+            <div class="unit"><input type="number" id="Physical_Activity_Hours" name="Physical_Activity_Hours" min="0" max="24" step="0.1" placeholder="0.0" required /><span>hrs/day</span></div>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field" data-field="Sleep_Hours_Per_Night">
+            <label for="Sleep_Hours_Per_Night">Sleep</label>
+            <div class="unit"><input type="number" id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.1" placeholder="0.0" required /><span>hrs/night</span></div>
+            <span class="error-msg"></span>
+          </div>
+          <div class="field span-all" data-field="Stress_Level">
+            <label id="lblStress">How stressed do you feel?</label>
+            <div class="seg stress" role="radiogroup" aria-labelledby="lblStress">
+              <input type="radio" id="s-low" name="Stress_Level" value="Low" /><label for="s-low"><i class="mood">😌</i>Low</label>
+              <input type="radio" id="s-med" name="Stress_Level" value="Medium" /><label for="s-med"><i class="mood">😐</i>Medium</label>
+              <input type="radio" id="s-high" name="Stress_Level" value="High" /><label for="s-high"><i class="mood">😟</i>High</label>
+              <input type="radio" id="s-vhigh" name="Stress_Level" value="Very High" /><label for="s-vhigh"><i class="mood">😣</i>Very High</label>
+            </div>
+            <span class="error-msg"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-footer">
+        <button type="button" id="clearBtn" class="link-btn">Clear form</button>
+        <button type="submit" id="submitBtn" class="submit-btn">
+          <span class="btn-label">Check my metrics</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <aside class="panel result-panel" id="resultPanel" aria-live="polite">
+
+    <div class="state" id="stateIdle">
+      <svg class="gauge" viewBox="0 0 240 160" aria-hidden="true">
+        <path class="g-track" d="M 30 140 A 90 90 0 0 1 210 140" />
+        <g class="g-ticks"></g>
+      </svg>
+      <h2 class="state-title">Your meter is waiting</h2>
+      <p class="state-copy">Fill in the form and we'll plot your predicted mental health score on this dial.</p>
+    </div>
+
+    <div class="state" id="stateLoading" hidden>
+      <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <h2 class="state-title">Reading your habits…</h2>
+      <p class="state-copy">Running your day through the model.</p>
+    </div>
+
+    <div class="state" id="stateResult" hidden>
+      <p class="mini-eyebrow">Predicted mental health score</p>
+      <svg class="gauge" viewBox="0 0 240 160" aria-hidden="true">
+        <defs>
+          <linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff6b6b" />
+            <stop offset="50%" stop-color="#ffc24b" />
+            <stop offset="100%" stop-color="#14b8a0" />
+          </linearGradient>
+        </defs>
+        <path class="g-track" id="gTrack" d="M 30 140 A 90 90 0 0 1 210 140" />
+        <path class="g-fill" id="gFill" d="M 30 140 A 90 90 0 0 1 210 140" />
+        <g class="g-ticks"></g>
+        <circle class="g-marker" id="gMarker" cx="30" cy="140" r="9" />
+      </svg>
+      <div class="readout"><span id="scoreValue">0.0</span><small id="scoreMax">/ 10</small></div>
+      <span class="band" id="scoreBand">—</span>
+      <p class="state-copy" id="scoreText"></p>
+
+      <ul class="glance" id="glance"></ul>
+
+      <button type="button" class="link-btn" id="againBtn">↺ Start over</button>
+      <p class="disclaimer">An estimate from a statistical model — not a clinical assessment. If you're struggling, please talk to someone you trust.</p>
+    </div>
+
+    <div class="state" id="stateError" hidden>
+      <div class="err-icon" aria-hidden="true">!</div>
+      <h2 class="state-title" id="errorTitle">Something went wrong</h2>
+      <p class="state-copy" id="errorMessage"></p>
+      <button type="button" class="link-btn" id="retryBtn">Try again</button>
+    </div>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <p>Informational only · <span id="apiUrlLabel"></span></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
