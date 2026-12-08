@@ -3,7 +3,7 @@
    ========================================================= */
 
 // ---- Configuration ---------------------------------------
-const API_BASE_URL = "http://127.0.0.1:8000"; // change if your FastAPI runs elsewhere
+const API_BASE_URL = "https://mental-health-metrics-d155.onrender.com"; // change if your FastAPI runs elsewhere
 const SCORE_MAX = 10;                         // upper bound of the dial (visual only)
 const REQUEST_TIMEOUT_MS = 20000;
 
